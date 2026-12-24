@@ -1,7 +1,7 @@
-/* Safara website forms: sends every request to Supabase (table web_requests). */
+/* Safara website forms: sends every request to Supabase (table safara_web_requests). */
 (function () {
-  var SUPABASE_URL = '__SUPABASE_URL__';
-  var SUPABASE_KEY = '__SUPABASE_ANON_KEY__';
+  var SUPABASE_URL = 'https://vzamezqwqbcvbbgxziix.supabase.co';
+  var SUPABASE_KEY = 'sb_publishable_eKB61dptiNfT7J8jsyaOmA_mHfH012Z';
   var SUBMIT = /^(See price|Book a cold lane|Plan my trip|Request rail space|Get a prepaid label|Book a collection|Get a label|Get a UK label|Join the waitlist|Request a call|Send message|Send report|Subscribe|Send me a code|Send request)$/;
   var CONTACT = /phone|email|whatsapp/i;
 
@@ -60,9 +60,9 @@
     if (SUPABASE_URL.indexOf('__') === 0) { note(btn, 'Thanks. Online requests open soon. Please message us on WhatsApp for now.', true); return; }
     btn.dataset.sending = '1';
     var page = (btn.closest('.sf-page') || {}).id || '';
-    fetch(SUPABASE_URL + '/rest/v1/web_requests', {
+    fetch(SUPABASE_URL + '/rest/v1/safara_web_requests', {
       method: 'POST',
-      headers: { 'apikey': SUPABASE_KEY, 'Authorization': 'Bearer ' + SUPABASE_KEY, 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
+      headers: { 'apikey': SUPABASE_KEY, 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
       body: JSON.stringify({ form: label, page: page.replace(/^p-/, ''), fields: data.fields, contact: data.contact.slice(0, 200), page_url: location.href.slice(0, 500) })
     }).then(function (r) {
       delete btn.dataset.sending;
